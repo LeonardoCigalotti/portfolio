@@ -1,291 +1,192 @@
 <template>
-  <section id="experience" :class="isMobile ? 'section column' : 'section column timeline'">
-    <div
-      v-for="(exp, index) in reversedExperiences" :key="exp.id"
-      class="timeline-item"
-      :class="[
-        index % 2 === 0 ? 'left' : 'right',
-        { show: visible[index] }
-      ]" :style="{ transitionDelay: `${index * 0.15}s` }" ref="items">
+  <section id="experience" class="section">
+    <div class="container">
+      <SectionChip tString="experience" />
 
-      <div v-if="!isMobile" class="timeline-dot" :class="{ current: exp.current }"></div>
+      <ol class="timeline">
+        <li v-for="exp in sortedExperiences" :key="exp.id" class="timeline-item">
+          <span class="dot" :class="{ current: exp.current }" />
 
-      <div class="exp-card cursor-pointer" :class="{ current: exp.current }" @click="openLink(exp.link)">
-        <div class="header">
-          <div class="left-content">
-            <img :src="getLogo(exp.logo)" class="logo" />
-
-            <div>
-              <div class="company">{{ exp.company }}</div>
-              <div class="role">{{ exp.role }}</div>
+          <component
+            :is="exp.link ? 'a' : 'div'"
+            :href="exp.link"
+            target="_blank"
+            rel="noopener"
+            class="card exp-card"
+            :class="{ 'card-link': exp.link }"
+          >
+            <div class="exp-head">
+              <img :src="getLogo(exp.logo)" :alt="exp.company" class="logo" />
+              <div class="exp-title">
+                <h3 class="role">{{ exp.role }}</h3>
+                <div class="company muted">{{ exp.company }}</div>
+              </div>
+              <div class="exp-meta">
+                <span v-if="exp.current" class="current-badge">{{ $t('current') }}</span>
+                <span class="period">{{ exp.period }}</span>
+              </div>
             </div>
-          </div>
 
-          <span v-if="exp.current" class="badge">Atual</span>
-        </div>
-
-        <ul class="description">
-          <li v-for="(item, i) in exp.description" :key="i">
-            {{ item }}
-          </li>
-        </ul>
-
-        <div class="period">{{ exp.period }}</div>
-      </div>
+            <ul class="description muted">
+              <li v-for="(item, i) in exp.description" :key="i">{{ item }}</li>
+            </ul>
+          </component>
+        </li>
+      </ol>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, computed, nextTick, watch } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useQuasar } from 'quasar'
-
-interface Experience {
-  id: number
-  company: string
-  role: string
-  period: string
-  description: string[]
-  logo: string
-  link?: string
-  current?: boolean
-}
+import { computed } from 'vue'
+import SectionChip from 'src/components/SectionChip.vue'
+import type { Experience } from 'src/types/Experience'
 
 const props = defineProps<{
   experiences: Experience[]
 }>()
 
-const quasar = useQuasar()
-const isMobile = computed(() => quasar.screen.lt.md)
-const i18n = useI18n()
-const items = ref<HTMLElement[]>([])
-const visible = ref<boolean[]>([])
-const lineHeight = ref('100%')
+const getLogo = (logo: string): string => new URL(`../assets/${logo}`, import.meta.url).href
 
-const getLogo = (logo: string): string =>
-  new URL(`../assets/${logo}`, import.meta.url).href
-
-const openLink = (link?: string): void => {
-  if (!link) return
-  window.open(link, '_blank')
-}
-
-const reversedExperiences = computed(() => {
-  return [...props.experiences].sort((a, b) => b.id - a.id)
-})
-
-const calculateLineHeight = async () => {
-  await nextTick()
-
-  if (items.value.length === 0) return
-
-  const lastItem = items.value[items.value.length - 1]
-
-  if (!lastItem) return
-
-  const itemHeight = lastItem.offsetHeight
-  const itemTop = lastItem.offsetTop
-
-  lineHeight.value = `${(itemTop + itemHeight / 2) * 0.95}px`
-}
-
-watch(() => i18n.locale.value, () => {
-  void calculateLineHeight()
-})
-
-watch(() => props.experiences, () => {
-  void calculateLineHeight()
-}, { deep: true })
-
-onMounted(async () => {
-  visible.value = new Array(items.value.length).fill(false)
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        const index = items.value.indexOf(entry.target as HTMLElement)
-        if (entry.isIntersecting && index !== -1) {
-          visible.value[index] = true
-        }
-      })
-    },
-    { threshold: 0.2 }
-  )
-
-  items.value.forEach((el) => observer.observe(el))
-
-  await calculateLineHeight()
-})
+const sortedExperiences = computed(() => [...props.experiences].sort((a, b) => b.id - a.id))
 </script>
 
 <style scoped>
 .timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 28px;
   position: relative;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 40px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .timeline::before {
   content: '';
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 3px;
-  height: v-bind(lineHeight);
- background: var(--color-timeline);
+  left: 6px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--border);
 }
 
 .timeline-item {
   position: relative;
-  width: 50%;
-  padding: 20px 40px;
-  opacity: 0;
-  transform: translateY(40px);
-  transition: all 0.6s ease;
 }
 
-.timeline-item.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.timeline-item.left {
-  left: 0;
-}
-
-.timeline-item.right {
-  left: 50%;
-}
-
-.timeline-line {
+.dot {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-}
-
-.timeline-dot {
-  position: absolute;
-  top: 50%;
-  transform: translateX(-50%);
+  left: -28px;
+  top: 28px;
   width: 14px;
   height: 14px;
-  background: var(--q-primary);
   border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--text-muted);
 }
 
-.timeline-item.left .timeline-dot {
-  left: calc(100%);
-}
-
-.timeline-item.right .timeline-dot {
-  left: 0px;
-}
-
-.timeline-dot.current {
-  background: #2ecc71;
-  width: 16px;
-  height: 16px;
+.dot.current {
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .exp-card {
-  background: var(--background-card, #eeeeee);
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-  transition: 0.3s;
-  text-align: left;
+  display: block;
+  padding: 22px 24px;
 }
 
-.exp-card:hover {
-  transform: translateY(-5px);
-}
-
-.exp-card.current {
-  border: 2px solid var(--q-primary);
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.left-content {
+.exp-head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
 }
 
 .logo {
-  width: 35px;
-  height: 35px;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: 4px;
 }
 
-.company {
-  font-weight: bold;
+.exp-title {
+  flex: 1;
+  min-width: 0;
 }
 
 .role {
-  font-size: 0.85rem;
-  color: var(--color-sub-texts, gray);
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
-.badge {
-  background: #2ecc71;
-  color: white;
-  padding: 3px 8px;
-  border-radius: 8px;
-  font-size: 12px;
+.company {
+  font-size: 0.92rem;
 }
 
-.description {
-  padding-left: 16px;
+.exp-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  text-align: right;
 }
 
 .period {
-  margin-top: 10px;
-  font-size: 12px;
-  color: var(--color-sub-texts, gray);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 
-@media (max-width: 768px) {
+.current-badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.description {
+  margin: 16px 0 0;
+  padding-left: 18px;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 599px) {
+  .timeline {
+    padding-left: 22px;
+  }
+
   .timeline::before {
-    left: 10px;
+    left: 4px;
   }
 
-  .timeline-item {
-    width: 100%;
-    padding: 15px !important;
-    text-align: left;
-  }
-
-  .timeline-item.right {
-    left: 0;
-  }
-
-  .timeline-dot {
-    left: 10px;
+  .dot {
+    left: -22px;
   }
 
   .exp-card {
-    padding: 15px;
-    font-size: 0.95rem;
+    padding: 18px;
   }
 
-  .company {
-    font-size: 1.1rem;
+  .exp-head {
+    flex-wrap: wrap;
   }
 
-  .role {
-    font-size: 0.9rem;
-  }
-
-  .period {
-    font-size: 0.85rem;
+  .exp-meta {
+    width: 100%;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
   }
 }
 </style>

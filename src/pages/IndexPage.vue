@@ -1,23 +1,11 @@
 <template>
-  <q-page class="q-pa-md">
+  <q-page>
     <home-section />
-
-    <section-chip tString="about" />
     <about-section />
-
-    <section-chip tString="experience" />
     <experience-section :experiences="experiences" />
-
-    <section-chip tString="project" />
     <project-section :projects="projects" />
-
-    <section-chip tString="skill" />
     <skill-section :skills="skills" />
-
-    <section-chip tString="education" />
     <education-section :educations="educations" />
-    
-    <section-chip tString="contact" />
     <contact-section />
   </q-page>
 </template>
@@ -31,7 +19,6 @@ import type { Project } from 'src/types/Project'
 import type { Education } from 'src/types/Education'
 
 import HomeSection from 'src/components/HomeSection.vue'
-import SectionChip from 'src/components/SectionChip.vue'
 import AboutSection from 'src/components/AboutSection.vue'
 import ExperienceSection from 'src/components/ExperienceSection.vue'
 import ProjectSection from 'src/components/ProjectSection.vue'

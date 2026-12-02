@@ -1,52 +1,65 @@
 <template>
-    <section id="contact" class="section column">
-        <div class="text-h4 text-center q-mb-lg">{{ $t('callMe') }}</div>
+  <section id="contact" class="section">
+    <div class="container">
+      <SectionChip tString="contact" />
 
-        <div class="row justify-center q-gutter-md">
-            <q-btn round class="bg-linkedin text-white" icon="mdi-linkedin" @click="open(linkedin)"><q-tooltip>Linkedin</q-tooltip></q-btn>
-            <q-btn round class="bg-github" icon="mdi-github" @click="open(github)"><q-tooltip>Github</q-tooltip></q-btn>
+      <div class="card contact-card">
+        <p class="contact-text">{{ $t('callMe') }}</p>
+
+        <div class="contact-links">
+          <a :href="linkedin" target="_blank" rel="noopener" class="btn btn-primary">
+            <q-icon name="mdi-linkedin" size="20px" />
+            LinkedIn
+          </a>
+          <a :href="github" target="_blank" rel="noopener" class="btn btn-outline">
+            <q-icon name="mdi-github" size="20px" />
+            GitHub
+          </a>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 </template>
 
 <script setup lang="ts">
-const linkedin = "https://www.linkedin.com/in/leonardo-cigalotti";
-const github = "https://github.com/LeonardoCigalotti";
+import SectionChip from 'src/components/SectionChip.vue'
 
-function open(url: string) {
-  window.open(url, "_blank");
-}
+const linkedin = 'https://www.linkedin.com/in/leonardo-cigalotti'
+const github = 'https://github.com/LeonardoCigalotti'
 </script>
 
 <style scoped>
-.contact-section {
-  min-height: 60vh;
-  background: linear-gradient(135deg, #1e1e2f, #2c2c3e);
-}
-
 .contact-card {
-  width: 100%;
-  max-width: 400px;
-  border-radius: 16px;
-  text-align: center;
-  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px;
 }
 
-.q-btn {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+.contact-text {
+  margin: 0;
+  max-width: 460px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
-.q-btn:hover {
-  transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.bg-linkedin {
-  background-color: #0072B1;
-}
+@media (max-width: 767px) {
+  .contact-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px;
+  }
 
-.bg-github {
-  background-color: var(--color-black-white);
-  color: var(--color-white-black);
+  .contact-links .btn {
+    flex: 1;
+  }
 }
 </style>

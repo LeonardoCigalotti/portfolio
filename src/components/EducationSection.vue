@@ -1,152 +1,133 @@
 <template>
-  <section id="education" class="section column">
-    <div :class="$q.screen.lt.sm ? '' : 'q-pa-xl'">
-      <div class="row q-col-gutter-lg">
+  <section id="education" class="section">
+    <div class="container">
+      <SectionChip tString="education" />
 
-        <div v-for="edu in reversedEducations" :key="edu.id" class="col-12 col-md-6">
-          <q-card class="education-card cursor-pointer" @click="openSite(edu.site)">
+      <div class="education-grid">
+        <a
+          v-for="edu in sortedEducations"
+          :key="edu.id"
+          :href="edu.site"
+          target="_blank"
+          rel="noopener"
+          class="card card-link education-card"
+        >
+          <img :src="getImg(edu.img)" :alt="edu.institution" class="logo" />
 
-            <q-badge :color="edu.ok ? 'green' : 'orange' " class="badge-status">
-              {{ edu.ok ? $t('concluido') : $t('em_andamento') }}
-            </q-badge>
+          <div class="info">
+            <h3 class="degree">{{ edu.degree }}</h3>
+            <div class="institution muted">{{ edu.institution }}</div>
+            <div class="meta">
+              <span class="year">{{ edu.year }}</span>
+              <span class="status" :class="{ done: edu.ok }">
+                {{ edu.ok ? $t('concluido') : $t('em_andamento') }}
+              </span>
+            </div>
+          </div>
 
-            <q-card-section :class="$q.screen.lt.sm ? 'column items-start' : 'row items-center'">
-
-              <div class="logo-wrapper">
-                <q-img :src="getImg(edu.img)" fit="contain" />
-              </div>
-
-              <div class="column justify-between full-width">
-
-                <div class="text-h6 text-weight-bold ellipsis-2-lines">
-                  {{ edu.degree }}
-                </div>
-
-                <div class="text-subtitle2 education-text-sub ellipsis">
-                  {{ edu.institution }}
-                </div>
-
-                <div class="text-caption education-text">
-                  {{ edu.year }}
-                </div>
-
-              </div>
-
-            </q-card-section>
-
-            <q-card-actions align="right" class="q-mt-auto">
-              <q-btn
-                icon="open_in_new"
-                flat
-                :label="$t('view_site')"
-                size="sm"
-                class="text-primary"
-              />
-            </q-card-actions>
-
-          </q-card>
-        </div>
-
+          <q-icon name="north_east" size="18px" class="arrow" />
+        </a>
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
-
-interface Education {
-  id: number;
-  degree: string;
-  institution: string;
-  year: string;
-  site: string;
-  img: string;
-  ok: boolean;
-}
+import { computed } from 'vue'
+import SectionChip from 'src/components/SectionChip.vue'
+import type { Education } from 'src/types/Education'
 
 const props = defineProps<{
-  educations: Education[];
-}>();
+  educations: Education[]
+}>()
 
-function openSite(url: string) {
-  window.open(url, '_blank');
-}
+const getImg = (img: string): string => new URL(`../assets/${img}`, import.meta.url).href
 
-const getImg = (img: string): string =>
-  new URL(`../assets/${img}`, import.meta.url).href;
-
-const reversedEducations = computed(() => {
-  return [...props.educations].sort((a, b) => b.id - a.id)
-})
+const sortedEducations = computed(() => [...props.educations].sort((a, b) => b.id - a.id))
 </script>
 
 <style scoped>
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
 .education-card {
-  position: relative;
-  border-radius: 16px;
-  transition: all 0.25s ease;
-  background: var(--background-card, #eeeeee);
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  height: 100%;
-  min-height: 150px;
   display: flex;
-  flex-direction: column;
-  padding-top: 10px;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px;
 }
 
-@media (max-width: 600px) {
-  .education-card {
-    min-height: unset;
-    
-  }
-}
-
-.logo-wrapper {
-  width: 70px;
-  height: 70px;
-  min-width: 70px;
-  background: white;
+.logo {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  object-fit: contain;
   border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: #fff;
+  border: 1px solid var(--border);
   padding: 6px;
-  margin-right: 5px;
 }
 
-.badge-status {
-  position: absolute;
-  top: 10px;
-  right: 10px;
+.info {
+  flex: 1;
+  min-width: 0;
 }
 
-@media (min-width: 600px) {
-  .education-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+.degree {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.institution {
+  margin-top: 4px;
+  font-size: 0.9rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.year {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.status {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.status.done {
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+  color: var(--success);
+}
+
+.arrow {
+  color: var(--text-muted);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.education-card:hover .arrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 767px) {
+  .education-grid {
+    grid-template-columns: 1fr;
   }
-}
-
-.education-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 16px;
-  background: radial-gradient(circle at top left, rgba(0,0,0,0.05), transparent 70%);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.education-card:hover::after {
-  opacity: 1;
-}
-
-.education-text {
-  color: var(--color-text, #333);
-}
-
-.education-text-sub {
-  color: var(--color-sub-texts, gray);
 }
 </style>
