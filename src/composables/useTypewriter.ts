@@ -21,7 +21,7 @@ export function useTypewriter(texts: Ref<string[]>) {
 
     let speed = isDeleting ? 50 : 100
 
-    if (!isDeleting && charIndex === currentText.length) {
+    if (!isDeleting && charIndex > currentText.length) {
       speed = 1200
       isDeleting = true
     } else if (isDeleting && charIndex === 0) {

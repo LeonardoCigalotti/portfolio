@@ -69,11 +69,12 @@ const skills = computed(() => [
     title: 'Frameworks',
     items: [
       { id: 'fw-1', name: 'Laravel', icon: 'devicon-laravel-plain colored' },
-      { id: 'fw-2', name: 'Lumen', icon: 'devicon-lumen-original' },
-      { id: 'fw-3', name: 'Vue 3', icon: 'devicon-vuejs-plain colored' },
-      { id: 'fw-4', name: 'Node.js', icon: 'devicon-nodejs-plain colored' },
-      { id: 'fw-5', name: 'React Native', icon: 'devicon-react-original colored' },
+      { id: 'fw-2', name: 'Vue 3', icon: 'devicon-vuejs-plain colored' },
+      { id: 'fw-3', name: 'Quasar', icon: 'devicon-quasar-plain colored' },
+      { id: 'fw-4', name: 'React', icon: 'devicon-react-original colored' },
+      { id: 'fw-5', name: 'Spring Boot', icon: 'devicon-spring-plain colored' },
       { id: 'fw-6', name: '.NET', icon: 'devicon-dotnetcore-plain colored' },
+      { id: 'fw-7', name: 'Xamarin', icon: 'devicon-xamarin-original colored' },
     ]
   },
   {
@@ -82,6 +83,15 @@ const skills = computed(() => [
       { id: 'other-1', name: 'Git', icon: 'devicon-git-plain colored' },
       { id: 'other-2', name: 'MySQL', icon: 'devicon-mysql-plain colored' },
       { id: 'other-3', name: 'SQL Server', icon: 'devicon-microsoftsqlserver-plain colored' },
+    ]
+  },
+  {
+    title: t('basics'),
+    items: [
+      { id: 'basic-1', name: 'Lumen', icon: 'devicon-lumen-original' },
+      { id: 'basic-2', name: 'Node.js', icon: 'devicon-nodejs-plain colored' },
+      { id: 'basic-3', name: 'React Native', icon: 'devicon-reactnative-original colored' },
+      { id: 'basic-4', name: '.NET MAUI', icon: 'devicon-dot-net-plain colored' },
     ]
   }
 ]);

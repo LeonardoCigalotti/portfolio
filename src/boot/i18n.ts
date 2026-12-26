@@ -5,7 +5,7 @@ const messages = {
   pt: {
     about: "Sobre mim",
     aboutMeDescription:
-      `Olá! Meu nome é Leonardo Moreira Cigalotti e resido no Brasil. Desde 2021, venho adquirindo experiência em desenvolvimento de software, trabalhando com linguagens como PHP, Java, JavaScript e C#, além de tecnologias web como HTML e CSS.
+      `Olá! Meu nome é Leonardo Moreira Cigalotti e resido no Brasil. Desde 2022, venho adquirindo experiência em desenvolvimento de software, trabalhando com linguagens como PHP, Java, JavaScript e C#, além de tecnologias web como HTML e CSS.
 
       Tenho experiência prática com sistemas legados, atuando em manutenção, correção de problemas e refatoração de código para melhorar organização e legibilidade. Também já desenvolvi interfaces web dinâmicas e integrei aplicações com APIs.
 
@@ -14,6 +14,7 @@ const messages = {
       Busco oportunidades para evoluir como desenvolvedor, contribuindo com soluções eficientes, bem estruturadas e que gerem impacto positivo.`,
     all: "Tudo",
     backend: "Backend",
+    basics: "Noções",
     callMe: "Bora conversar? Me chama em qualquer um desses canais",
     code: "Código",
     codes: "Linguagens",
@@ -35,7 +36,7 @@ const messages = {
         id: 2,
         degree: "MBA em Inteligência Artificial e Analytics",
         institution: "Cruzeiro do Sul Virtual",
-        year: "2024-2024",
+        year: "2024-2025",
         site: "https://www.cruzeirodosulvirtual.com.br",
         img: "logo-cruzeiro-do-sul-virtual.jpg",
         ok: true,
@@ -51,7 +52,9 @@ const messages = {
         period: "2025 - Atual",
         description: [
           "Desenvolvimento de sistemas web utilizando PHP, Vue.js, Java e Laravel",
-          "Desenvolvimento de aplicações mobile com React e .NET MAUI",
+          "Desenvolvimento de aplicações mobile com Xamarin",
+          "Desenvolvimento de telas e back-end de um sistema para escola de aviação",
+          "Desenvolvimento e manutenção de um sistema de notas fiscais",
           "Manutenção de sistemas web e mobile",
           "Gerenciamento e manutenção de banco de dados",
           "Trabalho colaborativo em equipe",
@@ -64,10 +67,13 @@ const messages = {
         id: 2,
         company: "TMAX Tecnologia",
         role: "Aprendiz de Programação",
-        period: "2021 - 2025",
+        period: "2022 - 2025",
         description: [
           "Desenvolvimento de sistemas web utilizando PHP, Vue.js, Java e Laravel",
-          "Desenvolvimento de aplicações mobile com React e .NET MAUI",
+          "Desenvolvimento de aplicações mobile com Xamarin",
+          "Participação desde o início no desenvolvimento de um sistema para escola de aviação, em telas e back-end",
+          "Criação de telas de um sistema de notas fiscais, incluindo Conhecimento de Transporte Eletrônico (CT-e) e o modo mobile da nota fiscal simplificada",
+          "Apoio em um sistema de táxi aéreo e em um aplicativo de energia solar",
           "Manutenção de sistemas web e mobile",
           "Gerenciamento e manutenção de banco de dados",
           "Trabalho colaborativo em equipe",
@@ -78,9 +84,9 @@ const messages = {
       },
       {
         id: 1,
-        company: "Secretaria de Educação de Bragança Paulista",
+        company: "Câmara Municipal de Bragança Paulista",
         role: "Estagiário de Suporte em TI",
-        period: "2020",
+        period: "2021",
         description: [
           "Suporte técnico em computadores",
           "Instalação e configuração de sistemas operacionais",
@@ -89,13 +95,13 @@ const messages = {
           "Formatação e configuração de equipamentos",
         ],
         logo: "logo-prefeitura-braganca.png",
-        link: "https://braganca.sp.gov.br/secretarias/educacao",
+        link: "https://www.camarabp.sp.gov.br",
         current: false,
       },
     ],
     frontend: "Frontend",
     hero: {
-      dev: "Desenvolvedor Full Stack",
+      dev: "Desenvolvedor Back-end PHP",
       junior: "Desenvolvedor em evolução",
       modern: "Criando soluções modernas",
       refactor: "Refatorando sistemas complexos",
@@ -144,7 +150,7 @@ const messages = {
   en: {
     about: "About me",
     aboutMeDescription:
-      `Hello! My name is Leonardo Moreira Cigalotti and I live in Brazil. Since 2021, I have been gaining experience in software development, working with languages such as PHP, Java, JavaScript, and C#, as well as web technologies like HTML and CSS.
+      `Hello! My name is Leonardo Moreira Cigalotti and I live in Brazil. Since 2022, I have been gaining experience in software development, working with languages such as PHP, Java, JavaScript, and C#, as well as web technologies like HTML and CSS.
 
       I have practical experience with legacy systems, working on maintenance, bug fixing, and code refactoring to improve organization and readability. I have also developed dynamic web interfaces and integrated applications with APIs.
 
@@ -153,6 +159,7 @@ const messages = {
       I am seeking opportunities to grow as a developer, contributing with efficient, well-structured solutions that generate positive impact.`,
     all: "All",
     backend: "Backend",
+    basics: "Basic knowledge",
     callMe: "Let’s connect! Feel free to reach out through any of these channels.",
     code: "Code",
     codes: "Languages",
@@ -174,7 +181,7 @@ const messages = {
         id: 2,
         degree: "MBA in Artificial Intelligence and Analytics",
         institution: "Cruzeiro do Sul Virtual",
-        year: "2024-2024",
+        year: "2024-2025",
         site: "https://www.cruzeirodosulvirtual.com.br",
         img: "logo-cruzeiro-do-sul-virtual.jpg",
         ok: true,
@@ -190,7 +197,9 @@ const messages = {
         period: "2025 - Present",
         description: [
           "Web development using PHP, Vue.js, Java, and Laravel",
-          "Mobile development with React and .NET MAUI",
+          "Mobile development with Xamarin",
+          "Development of screens and back end for a flight school system",
+          "Development and maintenance of an invoicing system",
           "Maintenance of web and mobile systems",
           "Database management and maintenance",
           "Team collaboration",
@@ -203,10 +212,13 @@ const messages = {
         id: 2,
         company: "TMAX Tecnologia",
         role: "Programming Apprentice",
-        period: "2021 - 2025",
+        period: "2022 - 2025",
         description: [
           "Web development using PHP, Vue.js, Java, and Laravel",
-          "Mobile development with React and .NET MAUI",
+          "Mobile development with Xamarin",
+          "Took part from the beginning in the development of a flight school system, on both screens and back end",
+          "Built screens for an invoicing system, including the electronic transport document (CT-e) and the mobile mode of the simplified invoice",
+          "Supported work on an air taxi system and a solar energy app",
           "Maintenance of web and mobile systems",
           "Database management and maintenance",
           "Team collaboration",
@@ -217,9 +229,9 @@ const messages = {
       },
       {
         id: 1,
-        company: "Bragança Paulista Department of Education",
+        company: "Bragança Paulista City Council",
         role: "IT Support Intern",
-        period: "2020",
+        period: "2021",
         description: [
           "Technical support for computers",
           "Operating system installation and configuration",
@@ -228,13 +240,13 @@ const messages = {
           "Equipment formatting and setup",
         ],
         logo: "logo-prefeitura-braganca.png",
-        link: "https://braganca.sp.gov.br/secretarias/educacao",
+        link: "https://www.camarabp.sp.gov.br",
         current: false,
       },
     ],
     frontend: "Frontend",
     hero: {
-      dev: "Full Stack Developer",
+      dev: "PHP Back-end Developer",
       junior: "Aspiring Developer",
       modern: "Building modern solutions",
       refactor: "Refactoring complex systems",
@@ -283,7 +295,7 @@ const messages = {
   es: {
     about: "Sobre mí",
     aboutMeDescription:
-      `¡Hola! Mi nombre es Leonardo Moreira Cigalotti y resido en Brasil. Desde 2021, he estado adquiriendo experiencia en desarrollo de software, trabajando con lenguajes como PHP, Java, JavaScript y C#, además de tecnologías web como HTML y CSS.
+      `¡Hola! Mi nombre es Leonardo Moreira Cigalotti y resido en Brasil. Desde 2022, he estado adquiriendo experiencia en desarrollo de software, trabajando con lenguajes como PHP, Java, JavaScript y C#, además de tecnologías web como HTML y CSS.
 
       Tengo experiencia práctica con sistemas heredados, trabajando en mantenimiento, corrección de errores y refactorización de código para mejorar la organización y legibilidad. También he desarrollado interfaces web dinámicas e integrado aplicaciones con APIs.
 
@@ -292,6 +304,7 @@ const messages = {
       Busco oportunidades para crecer como desarrollador, contribuyendo con soluciones eficientes, bien estructuradas y que generen un impacto positivo.`,
     all: "Todo",
     backend: "Backend",
+    basics: "Nociones básicas",
     callMe: "¡Hablemos! Puedes contactarme por cualquiera de estos canales.",
     code: "Código",
     codes: "Lenguajes",
@@ -313,7 +326,7 @@ const messages = {
         id: 2,
         degree: "MBA en Inteligencia Artificial y Analytics",
         institution: "Cruzeiro do Sul Virtual",
-        year: "2024-2024",
+        year: "2024-2025",
         site: "https://www.cruzeirodosulvirtual.com.br",
         img: "logo-cruzeiro-do-sul-virtual.jpg",
         ok: true,
@@ -329,7 +342,9 @@ const messages = {
         period: "2025 - Actual",
         description: [
           "Desarrollo web con PHP, Vue.js, Java y Laravel",
-          "Desarrollo mobile con React y .NET MAUI",
+          "Desarrollo mobile con Xamarin",
+          "Desarrollo de pantallas y back-end de un sistema para escuela de aviación",
+          "Desarrollo y mantenimiento de un sistema de facturas",
           "Mantenimiento de sistemas web y mobile",
           "Gestión y mantenimiento de bases de datos",
           "Trabajo en equipo",
@@ -342,10 +357,13 @@ const messages = {
         id: 2,
         company: "TMAX Tecnologia",
         role: "Aprendiz de Programación",
-        period: "2021 - 2025",
+        period: "2022 - 2025",
         description: [
           "Desarrollo web con PHP, Vue.js, Java y Laravel",
-          "Desarrollo mobile con React y .NET MAUI",
+          "Desarrollo mobile con Xamarin",
+          "Participación desde el inicio en el desarrollo de un sistema para escuela de aviación, en pantallas y back-end",
+          "Creación de pantallas de un sistema de facturas, incluido el Conocimiento de Transporte Electrónico (CT-e) y el modo mobile de la factura simplificada",
+          "Apoyo en un sistema de taxi aéreo y en una aplicación de energía solar",
           "Mantenimiento de sistemas web y mobile",
           "Gestión y mantenimiento de bases de datos",
           "Trabajo en equipo",
@@ -356,9 +374,9 @@ const messages = {
       },
       {
         id: 1,
-        company: "Secretaría de Educación de Bragança Paulista",
+        company: "Cámara Municipal de Bragança Paulista",
         role: "Practicante de Soporte TI",
-        period: "2020",
+        period: "2021",
         description: [
           "Soporte técnico en computadoras",
           "Instalación y configuración de sistemas operativos",
@@ -367,13 +385,13 @@ const messages = {
           "Formateo y configuración de equipos",
         ],
         logo: "logo-prefeitura-braganca.png",
-        link: "https://braganca.sp.gov.br/secretarias/educacao",
+        link: "https://www.camarabp.sp.gov.br",
         current: false,
       },
     ],
     frontend: "Frontend",
     hero: {
-      dev: "Desarrollador Full Stack",
+      dev: "Desarrollador Back-end PHP",
       junior: "Desarrollador en crecimiento",
       modern: "Creando soluciones modernas",
       refactor: "Refactorizando sistemas complejos",

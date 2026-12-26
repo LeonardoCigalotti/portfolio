@@ -41,7 +41,7 @@ const stats = computed(() => {
   const data = i18n.tm('educations')
   const educations = Array.isArray(data) ? (data as Education[]) : []
   return [
-    { value: '2021', label: t('statSince') },
+    { value: '2022', label: t('statSince') },
     { value: String(educations.filter((e) => e.ok).length), label: t('statDegrees') },
     { value: t('statFocusValue'), label: t('statFocus') },
   ]
